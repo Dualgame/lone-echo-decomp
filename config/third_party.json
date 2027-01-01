@@ -1,0 +1,860 @@
+{
+ "sources": {
+  "zlib": {
+   "url": "https://zlib.net/fossils/zlib-1.2.11.tar.gz",
+   "folder": "zlib-1.2.11"
+  },
+  "directxtex": {
+   "url": "https://github.com/microsoft/DirectXTex/archive/refs/tags/feb2016.zip",
+   "folder": "DirectXTex-feb2016"
+  },
+  "imgui": {
+   "url": "https://github.com/ocornut/imgui/archive/refs/tags/v1.49.zip",
+   "folder": "imgui-1.49"
+  },
+  "jansson": {
+   "url": "https://github.com/akheron/jansson/archive/76760011ff03706bb1ed65e10003c31214866086.zip",
+   "folder": "jansson-76760011ff03706bb1ed65e10003c31214866086"
+  },
+  "jansson-2.9": {
+   "url": "https://github.com/akheron/jansson/archive/refs/tags/v2.9.zip",
+   "folder": "jansson-2.9"
+  },
+  "lz4": {
+   "url": "https://github.com/lz4/lz4/archive/refs/tags/v1.7.5.zip",
+   "folder": "lz4-1.7.5"
+  },
+  "elephant": {
+   "url": "https://github.com/ZeroWiggliness/elephant-memory-manager/archive/b33a029cf7256ee2e4bbfc98e29b787e1a49f674.zip",
+   "folder": "elephant-memory-manager-b33a029cf7256ee2e4bbfc98e29b787e1a49f674"
+  },
+  "embree": {
+   "url": "https://github.com/embree/embree/archive/refs/tags/v1.1.0.zip",
+   "folder": "embree-1.1.0"
+  },
+  "tetgen": {
+   "url": "https://web.cels.anl.gov/projects/petsc/download/externalpackages/tetgen1.4.3.tar.gz",
+   "folder": "tetgen1.4.3"
+  },
+  "hyg": {
+   "url": "https://raw.githubusercontent.com/codebox/HYG-Database/48dfb40bc3b2f2817053598dac7e112aac1a0d69/hygdata_v3.csv",
+   "folder": ""
+  },
+  "habel": {
+   "url": "https://www.cg.tuwien.ac.at/research/publications/2008/Habel_08_SSH/Habel_08_SSH-implementation.rar",
+   "folder": ""
+  }
+ },
+ "files": [
+  {
+   "out": "third_party/zlib/crc32.h",
+   "source": "zlib",
+   "member": "crc32.h",
+   "sha256": "407af59d0abfea84a6507c603eb29809411797f98249614fe76a661def783ce1"
+  },
+  {
+   "out": "third_party/zlib/deflate.h",
+   "source": "zlib",
+   "member": "deflate.h",
+   "sha256": "0ca7fb0cf1dd63001c6e9e4ff93c8dbff2fe521199be51a4dda38a11b44919f6"
+  },
+  {
+   "out": "third_party/zlib/gzguts.h",
+   "source": "zlib",
+   "member": "gzguts.h",
+   "sha256": "1ef4741cf10441feeca5c8dde2b6c754f0cbd96fcae697d54a604757289a5e9b"
+  },
+  {
+   "out": "third_party/zlib/inffast.h",
+   "source": "zlib",
+   "member": "inffast.h",
+   "sha256": "7d8c1c873ce9bc346ad6005bb9d75cce5c6352aaf7395385be216a9452a34908"
+  },
+  {
+   "out": "third_party/zlib/inffixed.h",
+   "source": "zlib",
+   "member": "inffixed.h",
+   "sha256": "237ba710f090e432b62ebf963bee8b302867e9691406b2d3f8ee89ee7bfef9b0"
+  },
+  {
+   "out": "third_party/zlib/inflate.h",
+   "source": "zlib",
+   "member": "inflate.h",
+   "sha256": "8ec9ac297790276f7e46a961d4c6f9f944fb1dec92401339ec2666973cc5983c"
+  },
+  {
+   "out": "third_party/zlib/inftrees.h",
+   "source": "zlib",
+   "member": "inftrees.h",
+   "sha256": "c510b36402784b1f898be3b049b923469aa92701de2d9195aed19f6b65c0dce2"
+  },
+  {
+   "out": "third_party/zlib/trees.h",
+   "source": "zlib",
+   "member": "trees.h",
+   "sha256": "bb0a9d3ca88ee00c81adb7c636e73b97085f6ef1b52d6d58edbe2b6dc3adeb4d"
+  },
+  {
+   "out": "third_party/zlib/zconf.h",
+   "source": "zlib",
+   "member": "zconf.h",
+   "sha256": "9c0087f31cd45fe4bfa0ca79b51df2c69d67c44f2fbb2223d7cf9ab8d971c360"
+  },
+  {
+   "out": "third_party/zlib/zlib.h",
+   "source": "zlib",
+   "member": "zlib.h",
+   "sha256": "4ddc82b4af931ab55f44d977bde81bfbc4151b5dcdccc03142831a301b5ec3c8"
+  },
+  {
+   "out": "third_party/zlib/zutil.h",
+   "source": "zlib",
+   "member": "zutil.h",
+   "sha256": "9a63f6690fac1620aa3cecee5752af618806da438a256b4a047fbcd289cac159"
+  },
+  {
+   "out": "third_party/zlib/inflate.c",
+   "source": "zlib",
+   "member": "inflate.c",
+   "sha256": "8b6c599c3563c14c447c47db0d7dc9a16e8c246a078ec95a169ddcebaaebd811"
+  },
+  {
+   "out": "third_party/zlib/compress.c",
+   "source": "zlib",
+   "member": "compress.c",
+   "sha256": "5c11e1fc22e219cb986f6fa9e4ba939315227e84aef042737d38ec668b89b6d2"
+  },
+  {
+   "out": "third_party/zlib/uncompr.c",
+   "source": "zlib",
+   "member": "uncompr.c",
+   "sha256": "31922aa982ee12fd28d1ce5fe6a94a3f07c2a941c821b566a881ca21845cdfaf"
+  },
+  {
+   "out": "third_party/zlib/adler32.c",
+   "source": "zlib",
+   "member": "adler32.c",
+   "sha256": "d7f1b6e44fee20ab41cef1d650776a039a2348935eb96bcbd294a4096139be3a"
+  },
+  {
+   "out": "third_party/zlib/crc32.c",
+   "source": "zlib",
+   "member": "crc32.c",
+   "sha256": "a04af273e83ecc351bf3794974ab2098d8d960df4044b7b44734c41443ee26d0"
+  },
+  {
+   "out": "third_party/zlib/zutil.c",
+   "source": "zlib",
+   "member": "zutil.c",
+   "sha256": "f7fdc9ef326a2683eb33c794face54e83c751ec17f3d1ba581847a62af36ddcd"
+  },
+  {
+   "out": "third_party/zlib/inftrees.c",
+   "source": "zlib",
+   "member": "inftrees.c",
+   "sha256": "1960ca67384376f65b6ce8c08fdb501f8eb33923e11ef5f61a855708c6cb0a8a"
+  },
+  {
+   "out": "third_party/zlib/inffast.c",
+   "source": "zlib",
+   "member": "inffast.c",
+   "sha256": "4d496ab2a3d29df5fadc3dbff6067e039806aaceae6cfcd09ea77d46c2b848fd"
+  },
+  {
+   "out": "third_party/zlib/deflate.c",
+   "source": "zlib",
+   "member": "deflate.c",
+   "sha256": "11fd6b0328b65c4ad4b5c204d892a97a9083628a7e77dc47836c8e0c799f8da0"
+  },
+  {
+   "out": "third_party/zlib/trees.c",
+   "source": "zlib",
+   "member": "trees.c",
+   "sha256": "f2a5f949ea70dde7c23a54c793aeed630a03df4bb72417cd3aa008000c44699b"
+  },
+  {
+   "out": "third_party/jansson/src/dump.c",
+   "source": "jansson",
+   "member": "src/dump.c",
+   "sha256": "42009f41abd852bad8346bdfde5268e5c119a6af71e0dcde669b2f681e27be6a"
+  },
+  {
+   "out": "third_party/jansson/src/error.c",
+   "source": "jansson",
+   "member": "src/error.c",
+   "sha256": "4cf385fb3a4bb0662935e98c93edfc12c184b41d78e1ed1df707a152df2ced18"
+  },
+  {
+   "out": "third_party/jansson/src/hashtable.c",
+   "source": "jansson",
+   "member": "src/hashtable.c",
+   "patch": "patches/jansson/src/hashtable.c.json",
+   "sha256": "a2310369cc7f6136f2990c6d95a4b25ae27c1e470e68470c228629fcf5acab63"
+  },
+  {
+   "out": "third_party/jansson/src/hashtable.h",
+   "source": "jansson",
+   "member": "src/hashtable.h",
+   "sha256": "fa646716f05e2eb2ec142ef95f44bc26a9bcc15db872b1d68adc85a4902b48d6"
+  },
+  {
+   "out": "third_party/jansson/src/hashtable_seed.c",
+   "source": "jansson",
+   "member": "src/hashtable_seed.c",
+   "sha256": "425048a2c933c91f5c84cc7fb454168593c119ed67e6edf6070b4416698bb1db"
+  },
+  {
+   "out": "third_party/jansson/src/jansson.h",
+   "source": "jansson",
+   "member": "src/jansson.h",
+   "sha256": "78cfdccb6d9dfc407625413993a65a6da4c868b110e55fd1b8cd9f623b0b416d"
+  },
+  {
+   "out": "third_party/jansson/src/jansson_private.h",
+   "source": "jansson",
+   "member": "src/jansson_private.h",
+   "sha256": "ebaeab40b9bb9ceaa1f3b859416cdeafc08571f485ea465ba106fee9433c88ac"
+  },
+  {
+   "out": "third_party/jansson/src/load.c",
+   "source": "jansson",
+   "member": "src/load.c",
+   "sha256": "98b38a8acb92b4167daa218403fded7b0d72c5c2df61fa114d8b4d4c199b3bb1"
+  },
+  {
+   "out": "third_party/jansson/src/lookup3.h",
+   "source": "jansson",
+   "member": "src/lookup3.h",
+   "sha256": "3dbe8f33b59053c99c68b9eba3429ef3cb322d81e889b1536a35eb7c53b0c236"
+  },
+  {
+   "out": "third_party/jansson/src/memory.c",
+   "source": "jansson",
+   "member": "src/memory.c",
+   "patch": "patches/jansson/src/memory.c.json",
+   "sha256": "feadf5e781831c2ce76bd9ca3d41a35ff171314a08446e3fcb189fbd3c7947be"
+  },
+  {
+   "out": "third_party/jansson/src/pack_unpack.c",
+   "source": "jansson",
+   "member": "src/pack_unpack.c",
+   "sha256": "f5f7c819488ed864cebb1e7a49c65a395a4f2fab2af9f95a45d5cab8cf009270"
+  },
+  {
+   "out": "third_party/jansson/src/strbuffer.c",
+   "source": "jansson",
+   "member": "src/strbuffer.c",
+   "sha256": "eb51e6ddb51d56f00e1c5dc4ec4edb7621b1b56c229d339e5dd307fc7aada5e6"
+  },
+  {
+   "out": "third_party/jansson/src/strbuffer.h",
+   "source": "jansson",
+   "member": "src/strbuffer.h",
+   "sha256": "3933f4a159c5457c69d12b0a7333cb5b86d06e6173da23a82cccc287cf7f7ad7"
+  },
+  {
+   "out": "third_party/jansson/src/strconv.c",
+   "source": "jansson",
+   "member": "src/strconv.c",
+   "sha256": "8ff83dc15e5f2eb2fdb200fd657fe05645d6dd14a51b160ecdd61e293776667a"
+  },
+  {
+   "out": "third_party/jansson/src/utf.c",
+   "source": "jansson",
+   "member": "src/utf.c",
+   "sha256": "d755af2f7aab48c78b65611e5a228b325ac26acb63a8c40dce3b7d8989f9482f"
+  },
+  {
+   "out": "third_party/jansson/src/utf.h",
+   "source": "jansson",
+   "member": "src/utf.h",
+   "sha256": "b4e6513c87b6fcfb62da2e58e3bb0ac592565356ad59b08536042c85ae1fe12d"
+  },
+  {
+   "out": "third_party/jansson/src/value.c",
+   "source": "jansson",
+   "member": "src/value.c",
+   "sha256": "8f5fe5764a6f810b1286be03f497881d5e73a5901bc4f6cb648427abf8619953"
+  },
+  {
+   "out": "third_party/jansson/src/jansson_config.h",
+   "source": "jansson",
+   "member": "cmake/jansson_config.h.cmake",
+   "patch": "patches/jansson/src/jansson_config.h.json",
+   "sha256": "47290e2d6db23190663addbf6e414521744adcecf0f2e6471d36d4baa50efd15"
+  },
+  {
+   "out": "third_party/jansson/src/jansson_private_config.h",
+   "source": "jansson",
+   "member": "cmake/jansson_private_config.h.cmake",
+   "patch": "patches/jansson/src/jansson_private_config.h.json",
+   "sha256": "47cf69344be32a463a2e474f2cfbf70e4c197eb90c3e427443f6c5e05c380be8"
+  },
+  {
+   "out": "third_party/jansson-2.9/jansson.h",
+   "source": "jansson-2.9",
+   "member": "src/jansson.h",
+   "sha256": "e132d1af3687786819d68467fd7ec757c661abdeec9653b15c2756f9a9cbd287"
+  },
+  {
+   "out": "third_party/jansson-2.9/jansson_config.h",
+   "source": "jansson-2.9",
+   "member": "src/jansson_config.h.in",
+   "patch": "patches/jansson-2.9/jansson_config.h.json",
+   "sha256": "9a9ac4041f38e73e656ac965eb49e9ffbaf0e4953d6d90197355fd8602abece4"
+  },
+  {
+   "out": "third_party/imgui/imgui.cpp",
+   "source": "imgui",
+   "member": "imgui.cpp",
+   "patch": "patches/imgui/imgui.cpp.json",
+   "sha256": "55504f445f4a285f04e2984a15f0f12ff0e2a8942981197d77ebb018686b964e"
+  },
+  {
+   "out": "third_party/imgui/imgui_demo.cpp",
+   "source": "imgui",
+   "member": "imgui_demo.cpp",
+   "sha256": "50fe0c9e8dd768eb53d30fd6324371ee9cd43330741e3f6be16f86bf885fe2e1"
+  },
+  {
+   "out": "third_party/imgui/imgui_draw.cpp",
+   "source": "imgui",
+   "member": "imgui_draw.cpp",
+   "sha256": "a485b1f23f8a12e97eb1135755b5c0ca7f9dbfe581bb924c9b25b1024ffac59f"
+  },
+  {
+   "out": "third_party/imgui/imgui.h",
+   "source": "imgui",
+   "member": "imgui.h",
+   "patch": "patches/imgui/imgui.h.json",
+   "sha256": "858414823b27815507434bd438d3a0984a31e8ce0f83b3998d0035dd7e33fc23"
+  },
+  {
+   "out": "third_party/imgui/imgui_internal.h",
+   "source": "imgui",
+   "member": "imgui_internal.h",
+   "patch": "patches/imgui/imgui_internal.h.json",
+   "sha256": "acfe07c2c01289eb81d3cbbff8ffce0d1e08401172b878323c5cef19d546f8ef"
+  },
+  {
+   "out": "third_party/imgui/imconfig.h",
+   "source": "imgui",
+   "member": "imconfig.h",
+   "patch": "patches/imgui/imconfig.h.json",
+   "sha256": "079cb8fe68343f1c8f3a178b86814291c90046f7d746d13dd597199c5535df7b"
+  },
+  {
+   "out": "third_party/imgui/stb_rect_pack.h",
+   "source": "imgui",
+   "member": "stb_rect_pack.h",
+   "sha256": "dd38b5fe5f6ca73dccf011fb990b8033405b38b8553ab84825ef6fd685947f74"
+  },
+  {
+   "out": "third_party/imgui/stb_textedit.h",
+   "source": "imgui",
+   "member": "stb_textedit.h",
+   "sha256": "45bb7e8768d8ee131ad4c690d545087c3b5881c19360e400d7829522483e86b3"
+  },
+  {
+   "out": "third_party/imgui/stb_truetype.h",
+   "source": "imgui",
+   "member": "stb_truetype.h",
+   "sha256": "9df741f13ef4dfc25732b1e5d4009a7e3b3d0141168572cdbbd8db4171ecd023"
+  },
+  {
+   "out": "third_party/directxtex/DirectXTex/BC.h",
+   "source": "directxtex",
+   "member": "DirectXTex/BC.h",
+   "sha256": "cc26ee7a5eb0c7fb0d10473b18717e7d10b4dc98a6871ea4bac5a8ba60654cce"
+  },
+  {
+   "out": "third_party/directxtex/DirectXTex/BCDirectCompute.h",
+   "source": "directxtex",
+   "member": "DirectXTex/BCDirectCompute.h",
+   "sha256": "bb038716f9b6769484041ef2f637e3b2a83fecaa661b2a5f8c9c351cece16d86"
+  },
+  {
+   "out": "third_party/directxtex/DirectXTex/DDS.h",
+   "source": "directxtex",
+   "member": "DirectXTex/DDS.h",
+   "sha256": "3c106a550618d3656f0d9c2d56600b70d9c149be2764dd8f4c4e2b2266799430"
+  },
+  {
+   "out": "third_party/directxtex/DirectXTex/DirectXTex.h",
+   "source": "directxtex",
+   "member": "DirectXTex/DirectXTex.h",
+   "sha256": "ff0dfc9813bb705c16532ac2d412c615689f3f3c53e8b654bdde65dd48000f07"
+  },
+  {
+   "out": "third_party/directxtex/DirectXTex/DirectXTex.inl",
+   "source": "directxtex",
+   "member": "DirectXTex/DirectXTex.inl",
+   "sha256": "caa26b286048b808c5df8c09984daef07892d094dec5bf68f3e906b8654aa1a8"
+  },
+  {
+   "out": "third_party/directxtex/DirectXTex/DirectXTexP.h",
+   "source": "directxtex",
+   "member": "DirectXTex/DirectXTexP.h",
+   "sha256": "26eec5b252af63cf8aaedf003709fd5021f8a5826d3ee0dfadb0c3dc086d6074"
+  },
+  {
+   "out": "third_party/directxtex/DirectXTex/Filters.h",
+   "source": "directxtex",
+   "member": "DirectXTex/Filters.h",
+   "sha256": "92de927392ed59b3daf2ad1d346230812ca30441e400d65523db2f02fb939bf3"
+  },
+  {
+   "out": "third_party/directxtex/DirectXTex/scoped.h",
+   "source": "directxtex",
+   "member": "DirectXTex/scoped.h",
+   "sha256": "7260c881c8450a5cda9a1b934e4346317c15539dedee304687aff7e8bf9887ab"
+  },
+  {
+   "out": "third_party/directxtex/DirectXTex/DirectXTexImage.cpp",
+   "source": "directxtex",
+   "member": "DirectXTex/DirectXTexImage.cpp",
+   "sha256": "c112ef6f8290101db395011e6f45293b36a0e5447cb28b976658571a82204a19"
+  },
+  {
+   "out": "third_party/directxtex/DirectXTex/DirectXTexWIC.cpp",
+   "source": "directxtex",
+   "member": "DirectXTex/DirectXTexWIC.cpp",
+   "sha256": "119278f242d02efdb87fae2f916566d621df364a4e652cde4ed5f17487273a28"
+  },
+  {
+   "out": "third_party/directxtex/DirectXTex/DirectXTexConvert.cpp",
+   "source": "directxtex",
+   "member": "DirectXTex/DirectXTexConvert.cpp",
+   "sha256": "da352d62f34b5ffc2890ba8b3a68faeb6e43091058c0c489df570b4b49c4ed1e"
+  },
+  {
+   "out": "third_party/directxtex/DirectXTex/DirectXTexMipmaps.cpp",
+   "source": "directxtex",
+   "member": "DirectXTex/DirectXTexMipmaps.cpp",
+   "sha256": "e3e1893e97151b32a69926335f68133ecfd088c34060ae4ad79953030df68014"
+  },
+  {
+   "out": "third_party/directxtex/DirectXTex/DirectXTexCompress.cpp",
+   "source": "directxtex",
+   "member": "DirectXTex/DirectXTexCompress.cpp",
+   "sha256": "e3790a60c8a11455289729634b51a766462d97be47fadd59df24fbee48abea0a"
+  },
+  {
+   "out": "third_party/directxtex/DirectXTex/DirectXTexUtil.cpp",
+   "source": "directxtex",
+   "member": "DirectXTex/DirectXTexUtil.cpp",
+   "sha256": "c98edcf1ab9a408775462cf09513e2d351ac62fc25d2227013b4e33b3a8ce372"
+  },
+  {
+   "out": "third_party/directxtex/DirectXTex/BC.cpp",
+   "source": "directxtex",
+   "member": "DirectXTex/BC.cpp",
+   "sha256": "fdbb8f384c3d6a2738a7e1cb73a32a675f0591aa96349dfe0e8c1cec0c45ff30"
+  },
+  {
+   "out": "third_party/directxtex/DirectXTex/BC4BC5.cpp",
+   "source": "directxtex",
+   "member": "DirectXTex/BC4BC5.cpp",
+   "sha256": "44e9c8fb252c35d374a9dd0ae01815b01cf4a3ef7f52d31d1c2e1112159ebff5"
+  },
+  {
+   "out": "third_party/directxtex/DirectXTex/BC6HBC7.cpp",
+   "source": "directxtex",
+   "member": "DirectXTex/BC6HBC7.cpp",
+   "sha256": "641fd6d4c701c64668f0caee3ea56b51bbe5603da9da526548b011fcac506e9b"
+  },
+  {
+   "out": "third_party/elephant/Source/JRSMemory.cpp",
+   "source": "elephant",
+   "member": "Source/JRSMemory.cpp",
+   "patch": "patches/elephant/Source/JRSMemory.cpp.json",
+   "sha256": "33d023551d9961ff88537623aa42100acb740c0f4bd7499e1fe804ea60085b85"
+  },
+  {
+   "out": "third_party/elephant/Source/JRSMemory_EnhancedDebugging.cpp",
+   "source": "elephant",
+   "member": "Source/JRSMemory_EnhancedDebugging.cpp",
+   "sha256": "ef9939208b5aaebe42fb75b51bb0cb8a247af0116dfe1770b964a7834da81a70"
+  },
+  {
+   "out": "third_party/elephant/Source/JRSMemory_ErrorCodes.h",
+   "source": "elephant",
+   "member": "Source/JRSMemory_ErrorCodes.h",
+   "sha256": "6b6a3b5a867d8b6000d99e966b4c7195bb8d29fdbd244fbccb3c5c441dfaf28b"
+  },
+  {
+   "out": "third_party/elephant/Source/JRSMemory_Heap.cpp",
+   "source": "elephant",
+   "member": "Source/JRSMemory_Heap.cpp",
+   "patch": "patches/elephant/Source/JRSMemory_Heap.cpp.json",
+   "sha256": "24de7853715688456f2ebe74cee2f324c7ee0a11bd0b1226475effa85daac3b7"
+  },
+  {
+   "out": "third_party/elephant/Source/JRSMemory_Internal.h",
+   "source": "elephant",
+   "member": "Source/JRSMemory_Internal.h",
+   "sha256": "0e6bab35b26165dbc290cef4c3917a273a499125b81be619210bea944563e7bf"
+  },
+  {
+   "out": "third_party/elephant/Source/JRSMemory_LiveView.cpp",
+   "source": "elephant",
+   "member": "Source/JRSMemory_LiveView.cpp",
+   "patch": "patches/elephant/Source/JRSMemory_LiveView.cpp.json",
+   "sha256": "fde09ec3f5606d6f8d65d8e2323cd4a37ea375b2b48310e2bf8120fffb57cc70"
+  },
+  {
+   "out": "third_party/elephant/Source/JRSMemory_NIHeap.cpp",
+   "source": "elephant",
+   "member": "Source/JRSMemory_NIHeap.cpp",
+   "patch": "patches/elephant/Source/JRSMemory_NIHeap.cpp.json",
+   "sha256": "ec351a17fe84434ff1d1fc6626123e41c91694675f5fc8d904d4f5a09f02a46d"
+  },
+  {
+   "out": "third_party/elephant/Source/JRSMemory_Pools.cpp",
+   "source": "elephant",
+   "member": "Source/JRSMemory_Pools.cpp",
+   "sha256": "4d8073be03678178e37cc9f8a5064daf585f4888ca4b22bd4132db416371947e"
+  },
+  {
+   "out": "third_party/elephant/Source/JRSMemory_Timer.h",
+   "source": "elephant",
+   "member": "Source/JRSMemory_Timer.h",
+   "sha256": "5eea8c384378d8dd33864d56ca4464bd86729776ca0a3baf75a9f04576d4c491"
+  },
+  {
+   "out": "third_party/elephant/Source/PC/JRSMemory_PCSpecific.cpp",
+   "source": "elephant",
+   "member": "Source/PC/JRSMemory_PCSpecific.cpp",
+   "sha256": "736d980584889ad8c30abff3d768fcb6f041c90cad24cee1845fd4d5d5904e0f"
+  },
+  {
+   "out": "third_party/elephant/Source/PC/JRSMemory_ThreadLocks_PC.cpp",
+   "source": "elephant",
+   "member": "Source/PC/JRSMemory_ThreadLocks_PC.cpp",
+   "sha256": "6ebe518da6e8a1590cc2aec9cbae72eb278bcdda714925292844210906411b1d"
+  },
+  {
+   "out": "third_party/elephant/Source/PC/JRSMemory_Timer_PC.cpp",
+   "source": "elephant",
+   "member": "Source/PC/JRSMemory_Timer_PC.cpp",
+   "sha256": "bdfd78a966f55388e740e02486427aaeda75f7b1a3f38dde6aa08898fcd57eda"
+  },
+  {
+   "out": "third_party/elephant/Source/PC/JRSThread_PC.cpp",
+   "source": "elephant",
+   "member": "Source/PC/JRSThread_PC.cpp",
+   "sha256": "768b5d8bc1972dd41b948d2f77d5061ebcf51165dbb91a6ea032f1e4fd1b13e3"
+  },
+  {
+   "out": "third_party/elephant/Include/JRSCoreTypes.h",
+   "source": "elephant",
+   "member": "Include/JRSCoreTypes.h",
+   "sha256": "da4e14197cde5c06aa347ac9f7ba9369117243c29c8b190dcc69c0d967076d8b"
+  },
+  {
+   "out": "third_party/elephant/Include/JRSMemory.h",
+   "source": "elephant",
+   "member": "Include/JRSMemory.h",
+   "patch": "patches/elephant/Include/JRSMemory.h.json",
+   "sha256": "7c1ab6bf8adf66f6dea864820cea9bd933e157505f6265b954bfc9d4054d3111"
+  },
+  {
+   "out": "third_party/elephant/Include/JRSMemory_Heap.h",
+   "source": "elephant",
+   "member": "Include/JRSMemory_Heap.h",
+   "patch": "patches/elephant/Include/JRSMemory_Heap.h.json",
+   "sha256": "a1a72e2ba302770a7910e690c165c0ef0efafce65251f6fe6c933a88a6aa2f1e"
+  },
+  {
+   "out": "third_party/elephant/Include/JRSMemory_Pools.h",
+   "source": "elephant",
+   "member": "Include/JRSMemory_Pools.h",
+   "sha256": "2712dda8f42ad4148675891169ad974966dac8ca48f7567f54ca71a2c87b7012"
+  },
+  {
+   "out": "third_party/elephant/Include/JRSMemory_Thread.h",
+   "source": "elephant",
+   "member": "Include/JRSMemory_Thread.h",
+   "sha256": "0d837da4d898f7096f1d4bed643fbad3b8233bfc821da4baa51eb229b553e4fd"
+  },
+  {
+   "out": "third_party/elephant/Include/JRSMemory_ThreadLocks.h",
+   "source": "elephant",
+   "member": "Include/JRSMemory_ThreadLocks.h",
+   "sha256": "e6c6ff52ed67f4ae432b65370eb42070102aadd2379668541cc517ea79057322"
+  },
+  {
+   "out": "src/externals/lz4/lz4.c",
+   "source": "lz4",
+   "member": "lib/lz4.c",
+   "sha256": "3cccc637e126873491efdd23ed114ff203c505e353d463fc0a5d5f3e6ee3d977"
+  },
+  {
+   "out": "src/externals/lz4/lz4.h",
+   "source": "lz4",
+   "member": "lib/lz4.h",
+   "sha256": "c9c4789d85282d83127e955985dfe3625d722ea792f9724ab4780138f6801b85"
+  },
+  {
+   "out": "src/externals/directxtex_february_2016/ddstextureloader/ddstextureloader.h",
+   "source": "directxtex",
+   "member": "DDSTextureLoader/DDSTextureLoader.h",
+   "sha256": "69912d3082740dcdf30de708df6d4f93f9445fa94f9b44d58bfdd082acc4e584"
+  },
+  {
+   "out": "src/externals/directxtex_february_2016/ddstextureloader/ddstextureloader.cpp",
+   "source": "directxtex",
+   "member": "DDSTextureLoader/DDSTextureLoader.cpp",
+   "patch": "patches/externals/directxtex_february_2016/ddstextureloader/ddstextureloader.cpp.json",
+   "sha256": "e05840c57c66cf96d248c4f603603e201e20301436a4f388073240bafaa739c5"
+  },
+  {
+   "out": "src/externals/directxtex_february_2016/wictextureloader/wictextureloader.h",
+   "source": "directxtex",
+   "member": "WICTextureLoader/WICTextureLoader.h",
+   "sha256": "ef4accf48336b84683dd240ba280aa3418ecaae419e32109a720e1d45b31e24b"
+  },
+  {
+   "out": "src/externals/directxtex_february_2016/wictextureloader/wictextureloader.cpp",
+   "source": "directxtex",
+   "member": "WICTextureLoader/WICTextureLoader.cpp",
+   "patch": "patches/externals/directxtex_february_2016/wictextureloader/wictextureloader.cpp.json",
+   "sha256": "dec261cd504931f7f7ec8d9a4d9714d788c1de6c14db9e6c1f540511320987d7"
+  },
+  {
+   "out": "src/externals/imgui-rad/imgui.h",
+   "source": "imgui",
+   "member": "imgui.h",
+   "patch": "patches/externals/imgui-rad/imgui.h.json",
+   "sha256": "46b57d4b14bea36d33df77d00e622f8242c8e02db58958036db13f4391d8ce11"
+  },
+  {
+   "out": "src/externals/imgui-rad/imgui_internal.h",
+   "source": "imgui",
+   "member": "imgui_internal.h",
+   "sha256": "374284003c4d57d9238c72db942c89aff1d970859292a01deecddc0300bc460f"
+  },
+  {
+   "out": "src/externals/imgui-rad/imconfig.h",
+   "source": "imgui",
+   "member": "imconfig.h",
+   "patch": "patches/externals/imgui-rad/imconfig.h.json",
+   "sha256": "079cb8fe68343f1c8f3a178b86814291c90046f7d746d13dd597199c5535df7b"
+  },
+  {
+   "out": "src/externals/imgui-rad/stb_textedit.h",
+   "source": "imgui",
+   "member": "stb_textedit.h",
+   "sha256": "45bb7e8768d8ee131ad4c690d545087c3b5881c19360e400d7829522483e86b3"
+  },
+  {
+   "out": "src/engine/libs/physics/tetgen/tetgen.h",
+   "source": "tetgen",
+   "member": "tetgen.h",
+   "patch": "patches/tetgen/tetgen.h.json",
+   "sha256": "06b196b651e21aa54f70238281d77ae395faa72d244bc3ffe5d48e3a3a381145"
+  },
+  {
+   "out": "src/engine/libs/physics/tetgen/tetgen.cpp",
+   "source": "tetgen",
+   "member": "tetgen.cxx",
+   "patch": "patches/tetgen/tetgen.cpp.json",
+   "sha256": "fadfdef0d584b85c7aab41077dd4fe815da47050d956b40c3d67e60371f26232"
+  },
+  {
+   "out": "src/engine/libs/physics/tetgen/predicates.cpp",
+   "source": "tetgen",
+   "member": "predicates.cxx",
+   "patch": "patches/tetgen/predicates.cpp.json",
+   "sha256": "17c7ba70eabdab3baf3c486b84d515faa058d77886d73cb9ab98a5802d30956a"
+  },
+  {
+   "out": "src/externals/embree-1.0/common/math/math.h",
+   "source": "embree",
+   "member": "common/math/math.h",
+   "patch": "patches/externals/embree-1.0/common/math/math.h.json",
+   "sha256": "8b132acb15b6be01a46d84d9b6e040c566cf95975434b3da61c1f4a1ced7ec6f"
+  },
+  {
+   "out": "src/externals/embree-1.0/common/math/vec3.h",
+   "source": "embree",
+   "member": "common/math/vec3.h",
+   "patch": "patches/externals/embree-1.0/common/math/vec3.h.json",
+   "sha256": "289ccb4c69fdaaadd2051eb9ad0fa9af771a5b93cc0e19b973a6067ec8638385"
+  },
+  {
+   "out": "src/externals/embree-1.0/common/math/vec3f_sse.h",
+   "source": "embree",
+   "member": "common/math/vec3f_sse.h",
+   "patch": "patches/externals/embree-1.0/common/math/vec3f_sse.h.json",
+   "sha256": "996c062c4303a4413a7a0d81fa5f4f4ba90bc55a382d6f7063087ed641c18afe"
+  },
+  {
+   "out": "src/externals/embree-1.0/common/simd/sse.h",
+   "source": "embree",
+   "member": "common/simd/sse.h",
+   "patch": "patches/externals/embree-1.0/common/simd/sse.h.json",
+   "sha256": "bac4e08a4a5e34dc68762d908b9c5efa78616e7900fd2ec43319a7b65cfa3c5f"
+  },
+  {
+   "out": "src/externals/embree-1.0/common/simd/sseb.h",
+   "source": "embree",
+   "member": "common/simd/sseb.h",
+   "patch": "patches/externals/embree-1.0/common/simd/sseb.h.json",
+   "sha256": "dd8db41db84482594603283b5d200902c8f37339e0f84f17373f4924f373981f"
+  },
+  {
+   "out": "src/externals/embree-1.0/common/simd/ssef.h",
+   "source": "embree",
+   "member": "common/simd/ssef.h",
+   "patch": "patches/externals/embree-1.0/common/simd/ssef.h.json",
+   "sha256": "5f828e42651054d5cff4a56c72e55d8ebcacc9db91008f7208a0dca72cdb04fe"
+  },
+  {
+   "out": "src/externals/embree-1.0/common/simd/ssei.h",
+   "source": "embree",
+   "member": "common/simd/ssei.h",
+   "patch": "patches/externals/embree-1.0/common/simd/ssei.h.json",
+   "sha256": "63c306aa2e9ec1ea269c34c2ccd4cf75c6ffbef29f8adc7affb9b293b31f13e6"
+  },
+  {
+   "out": "src/externals/embree-1.0/common/sys/constants.h",
+   "source": "embree",
+   "member": "common/sys/constants.h",
+   "patch": "patches/externals/embree-1.0/common/sys/constants.h.json",
+   "sha256": "5e2a4fd378a55f103889ee7762d338bfd159f681af08518d8d5e2c3aa9bd7528"
+  },
+  {
+   "out": "src/externals/embree-1.0/common/sys/intrinsics.h",
+   "source": "embree",
+   "member": "common/sys/intrinsics.h",
+   "patch": "patches/externals/embree-1.0/common/sys/intrinsics.h.json",
+   "sha256": "9524ab9e96edf700e664181f67f8536dee51a20ba54bbc0bcc0d5cc9ebf712de"
+  },
+  {
+   "out": "src/externals/embree-1.0/common/sys/platform.cpp",
+   "source": "embree",
+   "member": "common/sys/platform.cpp",
+   "patch": "patches/externals/embree-1.0/common/sys/platform.cpp.json",
+   "sha256": "e17c80b1a34c328bbb47cafd1f27cc784cbef0c154d7e6ff7eb4b15c9a457334"
+  },
+  {
+   "out": "src/externals/embree-1.0/common/sys/platform.h",
+   "source": "embree",
+   "member": "common/sys/platform.h",
+   "patch": "patches/externals/embree-1.0/common/sys/platform.h.json",
+   "sha256": "408e715b7e2cd2f5d7a7969acedf2beab481ecdb3aa137f59610b0878c86b96e"
+  },
+  {
+   "out": "src/externals/embree-1.0/common/sys/ref.h",
+   "source": "embree",
+   "member": "common/sys/ref.h",
+   "patch": "patches/externals/embree-1.0/common/sys/ref.h.json",
+   "sha256": "fad8d9dbb674d8a9c1ce3042ccaf6bbff7bd0767a302befd2eb0465bbb2a558b"
+  },
+  {
+   "out": "src/externals/embree-1.0/common/sys/sync/atomic.h",
+   "source": "embree",
+   "member": "common/sys/sync/atomic.h",
+   "patch": "patches/externals/embree-1.0/common/sys/sync/atomic.h.json",
+   "sha256": "dec94b64ba0d615c1d6045f9f0494f5e564b2644b65726a217fa463c74601e03"
+  },
+  {
+   "out": "src/externals/embree-1.0/rtcore/bvh2/bvh2.h",
+   "source": "embree",
+   "member": "rtcore/bvh2/bvh2.h",
+   "patch": "patches/externals/embree-1.0/rtcore/bvh2/bvh2.h.json",
+   "sha256": "8e1fb19ba80dd04ba5a16d7a25cafac3aa8e772d459d9214bb0c3ea862bf8924"
+  },
+  {
+   "out": "src/externals/embree-1.0/rtcore/bvh2/bvh2_traverser.cpp",
+   "source": "embree",
+   "member": "rtcore/bvh2/bvh2_intersector.cpp",
+   "patch": "patches/externals/embree-1.0/rtcore/bvh2/bvh2_traverser.cpp.json",
+   "sha256": "e0c7eb5ca1f54c1df48f4b32bb8ef8e5ab2c83f1af1dc7a1de99572ee9623858"
+  },
+  {
+   "out": "src/externals/embree-1.0/rtcore/bvh2/bvh2_traverser.h",
+   "source": "embree",
+   "member": "rtcore/bvh2/bvh2_intersector.h",
+   "patch": "patches/externals/embree-1.0/rtcore/bvh2/bvh2_traverser.h.json",
+   "sha256": "ccd294dddf11068c49e43224af640f402626c961fd5fd4b788208be3e4ae2f24"
+  },
+  {
+   "out": "src/externals/embree-1.0/rtcore/bvh4/triangle4.h",
+   "source": "embree",
+   "member": "rtcore/triangle/triangle4.h",
+   "patch": "patches/externals/embree-1.0/rtcore/bvh4/triangle4.h.json",
+   "sha256": "e706d854ca30f9bc10269b9b1c7b7e15c8539311be0f04dddf9feeae907d97fc"
+  },
+  {
+   "out": "src/externals/embree-1.0/rtcore/hit.h",
+   "source": "embree",
+   "member": "rtcore/common/hit.h",
+   "patch": "patches/externals/embree-1.0/rtcore/hit.h.json",
+   "sha256": "2899acaaeb70d84837a5e204216ec925e9bd5892fb29cdfbe174c3e394beed87"
+  },
+  {
+   "out": "src/externals/embree-1.0/rtcore/ray.h",
+   "source": "embree",
+   "member": "rtcore/common/ray.h",
+   "patch": "patches/externals/embree-1.0/rtcore/ray.h.json",
+   "sha256": "b4fcfd5cc087dfbbacebfb93be0a27a15b757b0f43f31cb5319e84595aac5de7"
+  },
+  {
+   "out": "src/externals/embree-1.0/rtcore/rtcore.h",
+   "source": "embree",
+   "member": "rtcore/common/accel.h",
+   "patch": "patches/externals/embree-1.0/rtcore/rtcore.h.json",
+   "sha256": "1ab53db9ef7efa6b7a06c8983bb46e1382aff5e44a748cceaf85abe6698b90b3"
+  },
+  {
+   "out": "third_party/licenses/zlib.txt",
+   "source": "zlib",
+   "member": "README",
+   "sha256": "7960b6b1cc63e619abb77acaea5427159605afee8c8b362664f4effc7d7f7d15"
+  },
+  {
+   "out": "third_party/licenses/directxtex.txt",
+   "source": "directxtex",
+   "member": "MIT.txt",
+   "sha256": "de55bc9fdb4d1412c648d7caf85c648f55de80813ca79d22474da8a4ade81960"
+  },
+  {
+   "out": "third_party/licenses/imgui.txt",
+   "source": "imgui",
+   "member": "LICENSE",
+   "sha256": "0a52f6d4954d4054faa85b1a6e25dc36562283dcb10d9b1f7d6c105e176be253"
+  },
+  {
+   "out": "third_party/licenses/jansson.txt",
+   "source": "jansson",
+   "member": "LICENSE",
+   "sha256": "edb36167a722baa54bc2e67e0751f27a71c8d36f76882483731e59a03991ec3b"
+  },
+  {
+   "out": "third_party/licenses/lz4.txt",
+   "source": "lz4",
+   "member": "lib/LICENSE",
+   "sha256": "d15d99c8dc6b0ec22174c0e563a95bc40f9363ca7f9d9d793bb5c5a8e8d0af71"
+  },
+  {
+   "out": "third_party/licenses/elephant.txt",
+   "source": "elephant",
+   "member": "LICENSE",
+   "sha256": "e7b3621b07ee7523b6281c1a133ac548e899ff38a64d6e527e7576173098821a"
+  },
+  {
+   "out": "third_party/licenses/embree.txt",
+   "source": "embree",
+   "member": "README.txt",
+   "sha256": "3d00e8ff5a38b0cc50774407fd3b33199da03cf2897ccaa28d0710e9ea2b6689"
+  },
+  {
+   "out": "third_party/licenses/tetgen.txt",
+   "source": "tetgen",
+   "member": "LICENSE",
+   "sha256": "7c71c535582465dcaf5cd4aaee7224b1e8b87fc27df3e7ad587a4ff3cfad7899"
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+#include "engine/libs/components/cdialoguecs2.h"
+#include "engine/libs/game/cncagamespace.h"
+#include "engine/libs/components/canimationcs.h"
+#include "engine/libs/components/cbillboardcs.h"
+#include "engine/libs/components/ccharacteranimationcs.h"
+#include "engine/libs/components/ccheckpointcs.h"
+#include "engine/libs/components/ccomponentlodcs.h"
+#include "engine/libs/components/cdialoguescenecs.h"
+#include "engine/libs/components/cdialogueuics.h"
+#include "engine/libs/components/ceventcs.h"
+#include "engine/libs/components/cikcs.h"
+#include "engine/libs/components/cinputcs.h"
+#include "engine/libs/components/cinstancemodelcs.h"
+#include "engine/libs/components/clevelloadeventcs.h"
+#include "engine/libs/components/clightcs.h"
+#include "engine/libs/components/cmodelcs.h"
+#include "engine/libs/components/cparticlecs.h"
+#include "engine/libs/components/cparticleforcecs.h"
+#include "engine/libs/components/cphysicscs.h"
+#include "engine/libs/components/cplugincs.h"
+#include "engine/libs/components/cscriptcs.h"
+#include "engine/libs/components/csimplefullbodycs.h"
+#include "engine/libs/components/csoundcs.h"
+#include "engine/libs/components/csynccs.h"
+#include "engine/libs/components/ctestmodelcs.h"
+#include "engine/libs/components/ctransformcs.h"
+#include "engine/libs/components/cforcefieldcs.h"
+#include "engine/libs/components/ctransformautoscalecs.h"
+#include "engine/libs/components/ccomponentlodzonecs.h"
+#include "engine/libs/components/cactorlodcs.h"
+#include "engine/libs/components/ccanvasuics.h"
+
+namespace NRadEngine {
+void RegisterComponentSystemInitMethods(CncaGameSpace &gs) {
+    gs.RegisterInit<CAnimationCS>(&CAnimationCS::Initialize, 0);
+    gs.RegisterInit<CBillboardCS>(&CBillboardCS::Initialize, 0);
+    gs.RegisterInit<CCharacterAnimationCS>(&CCharacterAnimationCS::Initialize, 0);
+    gs.RegisterInit<CCheckpointCS>(&CCheckpointCS::Initialize, 0);
+    gs.RegisterInit<CComponentLODCS>(&CComponentLODCS::Initialize, 0);
+    gs.RegisterInit<CDialogue2CS>(&CDialogue2CS::Initialize, 0);
+    gs.RegisterInit<CDialogueSceneCS>(&CDialogueSceneCS::Initialize, 0);
+    gs.RegisterInit<CDialogueUICS>(&CDialogueUICS::Initialize, 0);
+    gs.RegisterInit<CEventCS>(&CEventCS::Initialize, 0);
+    gs.RegisterInit<CIKCS>(&CIKCS::Initialize, 0);
+    gs.RegisterInit<CInputCS>(&CInputCS::Initialize, 0);
+    gs.RegisterInit<CInstanceModelCS>(&CInstanceModelCS::Initialize, 0);
+    gs.RegisterInit<CLevelLoadEventCS>(&CLevelLoadEventCS::Initialize, 0);
+    gs.RegisterInit<CLightCS>(&CLightCS::Initialize, 0);
+    gs.RegisterInit<CModelCS>(&CModelCS::Initialize, 0);
+    gs.RegisterInit<CParticleCS>(&CParticleCS::Initialize, 0);
+    gs.RegisterInit<CParticleForceCS>(&CParticleForceCS::Initialize, 0);
+    gs.RegisterInit<CPhysicsCS>(&CPhysicsCS::Initialize, 0);
+    gs.RegisterInit<CPluginCS>(&CPluginCS::Initialize, 0);
+    gs.RegisterInit<CScriptCS>(&CScriptCS::Initialize, 0);
+    gs.RegisterInit<CSimpleFullBodyCS>(&CSimpleFullBodyCS::Initialize, 0);
+    gs.RegisterInit<CSoundCS>(&CSoundCS::Initialize, 0);
+    gs.RegisterInit<CSyncCS>(&CSyncCS::Initialize, 0);
+    gs.RegisterInit<CTestModelCS>(&CTestModelCS::Initialize, 0);
+    gs.RegisterInit<CTransformCS>(&CTransformCS::Initialize, 0);
+    gs.RegisterInit<CForceFieldCS>(&CForceFieldCS::Initialize, 0);
+    gs.RegisterInit<CTransformAutoScaleCS>(&CTransformAutoScaleCS::Initialize, 0);
+    gs.RegisterInit<CComponentLODZoneCS>(&CComponentLODZoneCS::Initialize, 0);
+    gs.RegisterInit<CActorLODCS>(&CActorLODCS::Initialize, 0);
+    gs.RegisterInit<CCanvasUICS>(&CCanvasUICS::Initialize, 0);
+    gs.SetInitPriority<CEventCS>(&CEventCS::Initialize, 0xa);
+    gs.SetInitPriority<CCheckpointCS>(&CCheckpointCS::Initialize, 0xa);
+    gs.SetInitPriority<CLevelLoadEventCS>(&CLevelLoadEventCS::Initialize, 0xa);
+    gs.SetInitPriority<CLightCS>(&CLightCS::Initialize, 0xa);
+    gs.SetInitPriority<CModelCS>(&CModelCS::Initialize, 0xa);
+    gs.SetInitPriority<CTestModelCS>(&CTestModelCS::Initialize, 0xa);
+    gs.SetInitPriority<CInstanceModelCS>(&CInstanceModelCS::Initialize, 0xa);
+    gs.SetInitPriority<CParticleCS>(&CParticleCS::Initialize, 0xa);
+    gs.SetInitPriority<CParticleForceCS>(&CParticleForceCS::Initialize, 0xa);
+    gs.SetInitPriority<CSoundCS>(&CSoundCS::Initialize, 0xa);
+    gs.SetInitPriority<CBillboardCS>(&CBillboardCS::Initialize, 0xa);
+    gs.SetInitPriority<CTransformAutoScaleCS>(&CTransformAutoScaleCS::Initialize, 0xa);
+    gs.SetInitPriority<CSimpleFullBodyCS>(&CSimpleFullBodyCS::Initialize, 0xa);
+    gs.SetInitPriority<CDialogue2CS>(&CDialogue2CS::Initialize, 0xf);
+    gs.SetInitPriority<CDialogueSceneCS>(&CDialogueSceneCS::Initialize, 0xf);
+    gs.SetInitPriority<CDialogueUICS>(&CDialogueUICS::Initialize, 0x11);
+    gs.RegisterInit<CTransformCS>(&CTransformCS::InitializeModelAttach, 0x13);
+    gs.SetInitPriority<CAnimationCS>(&CAnimationCS::Initialize, 0x14);
+    gs.SetInitPriority<CPhysicsCS>(&CPhysicsCS::Initialize, 0x14);
+    gs.SetInitPriority<CCanvasUICS>(&CCanvasUICS::Initialize, 0x14);
+    gs.SetInitPriority<CCharacterAnimationCS>(&CCharacterAnimationCS::Initialize, 0x19);
+    gs.SetInitPriority<CSyncCS>(&CSyncCS::Initialize, 0x19);
+    gs.SetInitPriority<CForceFieldCS>(&CForceFieldCS::Initialize, 0x19);
+    gs.SetInitPriority<CIKCS>(&CIKCS::Initialize, 0x1e);
+    gs.SetInitPriority<CPluginCS>(&CPluginCS::Initialize, 0x1e);
+    gs.RegisterInit<CCharacterAnimationCS>(&CCharacterAnimationCS::InitializeAnimLayers, 0x23);
+    gs.SetInitPriority<CScriptCS>(&CScriptCS::Initialize, 0x5a);
+    gs.SetInitPriority<CComponentLODCS>(&CComponentLODCS::Initialize, 0x64);
+    gs.RegisterInit<CPhysicsCS>(&CPhysicsCS::InitializeBodyTransform, 0x6e);
+}
+}

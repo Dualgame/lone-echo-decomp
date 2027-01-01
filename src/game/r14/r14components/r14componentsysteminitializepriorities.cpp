@@ -1,0 +1,386 @@
+#include "engine/libs/properties/cpropertylist.h"
+#include "game/rx/rxcomponents/crxhealthcs.h"
+#include "game/r14/r14components/cr14batterypackcs.h"
+#include "game/r14/r14utils/cr14damagetypes.h"
+#include "engine/libs/gs/cgshadowmappool.h"
+#include "engine/libs/gs/compute/cgautoexposurecs.h"
+#include "engine/libs/crypt/crypt.h"
+#include "engine/libs/netservice/nstypes.h"
+#include "engine/libs/netservice/nstypes.h"
+#include "game/r14net/r14netcommon/r14netconfig.h"
+#include "engine/libs/game/cncagamespace.h"
+#include "engine/libs/components/canimationcs.h"
+#include "engine/libs/components/cbillboardcs.h"
+#include "engine/libs/components/ccharacteranimationcs.h"
+#include "engine/libs/components/ccheckpointcs.h"
+#include "engine/libs/components/ccomponentlodcs.h"
+#include "engine/libs/components/cdialoguecs2.h"
+#include "engine/libs/components/cdialoguescenecs.h"
+#include "engine/libs/components/cdialogueuics.h"
+#include "engine/libs/components/ceventcs.h"
+#include "engine/libs/components/cikcs.h"
+#include "engine/libs/components/cinputcs.h"
+#include "engine/libs/components/cinstancemodelcs.h"
+#include "engine/libs/components/clevelloadeventcs.h"
+#include "engine/libs/components/clightcs.h"
+#include "engine/libs/components/cmodelcs.h"
+#include "engine/libs/components/cparticlecs.h"
+#include "engine/libs/components/cparticleforcecs.h"
+#include "engine/libs/components/cphysicscs.h"
+#include "engine/libs/components/cplugincs.h"
+#include "engine/libs/components/cscriptcs.h"
+#include "engine/libs/components/csimplefullbodycs.h"
+#include "engine/libs/components/csoundcs.h"
+#include "engine/libs/components/csynccs.h"
+#include "engine/libs/components/ctestmodelcs.h"
+#include "engine/libs/components/ctransformcs.h"
+#include "engine/libs/components/cforcefieldcs.h"
+#include "engine/libs/components/ctransformautoscalecs.h"
+#include "engine/libs/components/ccomponentlodzonecs.h"
+#include "engine/libs/components/cactorlodcs.h"
+#include "engine/libs/components/ccanvasuics.h"
+#include "game/rx/rxcomponents/crxhealthcs.h"
+#include "game/rx/rxcomponents/crxrespawntargetcs.h"
+#include "game/rx/rxcomponents/crxrespawncs.h"
+#include "game/r14/r14components/cr14areadialoguecs.h"
+#include "game/r14/r14components/cr14atmospherechangecs.h"
+#include "game/r14/r14components/cr14batterypackcs.h"
+#include "game/r14/r14components/cr14biosporecs.h"
+#include "game/r14/r14components/cr14biosporespawnercs.h"
+#include "game/r14/r14components/cr14bodycs.h"
+#include "game/r14/r14components/cr14bouncecs.h"
+#include "game/r14/r14components/cr14buttoninteractcs.h"
+#include "game/r14/r14components/cr14collisioncs.h"
+#include "game/r14/r14components/cr14contacttrackercs.h"
+#include "game/r14/r14components/cr14creepybiocs.h"
+#include "game/r14/r14components/cr14cuttertoolcs.h"
+#include "game/r14/r14components/cr14dampenercs.h"
+#include "game/r14/r14components/cr14dartcs.h"
+#include "game/r14/r14components/cr14debughelmetuics.h"
+#include "game/r14/r14components/cr14dialoguepoics.h"
+#include "game/r14/r14components/cr14futurecuttablecs.h"
+#include "game/r14/r14components/cr14headlookcs.h"
+#include "game/r14/r14components/cr14holoarcinteractcs.h"
+#include "game/r14/r14components/cr14holocontrolpanelinteractcs.h"
+#include "game/r14/r14components/cr14holoholdinteractcs.h"
+#include "game/r14/r14components/cr14holojunctioninteractcs.h"
+#include "game/r14/r14components/cr14holoringsinteractcs.h"
+#include "game/r14/r14components/cr14impulsetohandtouchtypecs.h"
+#include "game/r14/r14components/cr14impulsetohand2waytouchtypecs.h"
+#include "game/r14/r14components/cr14impulsetohand2way2handtouchtypecs.h"
+#include "game/r14/r14components/cr14inatmospherecs.h"
+#include "game/r14/r14components/cr14inductionsliderinteractcs.h"
+#include "game/r14/r14components/cr14inductiontouchinteractcs.h"
+#include "game/r14/r14components/cr14interactoutputcs.h"
+#include "game/r14/r14components/cr14junctiontouchinteractcs.h"
+#include "game/r14/r14components/cr14killconditioncs.h"
+#include "game/r14/r14components/cr14killvolcs.h"
+#include "game/r14/r14components/cr14leveltouchinteractcs.h"
+#include "game/r14/r14components/cr14linearconstrainttouchinteractcs.h"
+#include "game/r14/r14components/cr14linearpositionconstraintcs.h"
+#include "game/r14/r14components/cr14flagcs.h"
+#include "game/r14/r14components/cr14flagbasecs.h"
+#include "game/r14/r14components/cr14objectivetrackercs.h"
+#include "game/r14/r14components/cr14orientationconstraintcs.h"
+#include "game/r14/r14components/cr14orientwithhandaroundaxistouchtypecs.h"
+#include "game/r14/r14components/cr14platformcs.h"
+#include "game/r14/r14components/cr14playernavcs.h"
+#include "game/r14/r14components/cr14pointscancs.h"
+#include "game/r14/r14components/cr14positionconstraintcs.h"
+#include "game/r14/r14components/cr14powercs.h"
+#include "game/r14/r14components/cr14powerfieldsensorcs.h"
+#include "game/r14/r14components/cr14propinputcs.h"
+#include "game/r14/r14components/cr14radiationcs.h"
+#include "game/r14/r14components/cr14radiationshieldscs.h"
+#include "game/r14/r14components/cr14rigidattachconstraintcs.h"
+#include "game/r14/r14components/cr14rocketmancs.h"
+#include "game/r14/r14components/cr14rotationconstraintcs.h"
+#include "game/r14/r14components/cr14rumblecs.h"
+#include "game/r14/r14components/cr14sandycs.h"
+#include "game/r14/r14components/cr14acknowledgementcs.h"
+#include "game/r14/r14components/cr14scanningtoolcs.h"
+#include "game/r14/r14components/cr14snapshottoolcs.h"
+#include "game/r14/r14components/cr14socketcs.h"
+#include "game/r14/r14components/cr14socketplugcs.h"
+#include "game/r14/r14components/cr14spaceballcs.h"
+#include "game/r14/r14components/cr14spawnpointcs.h"
+#include "game/r14/r14components/cr14staticarttouchinteractcs.h"
+#include "game/r14/r14components/cr14stickycs.h"
+#include "game/r14/r14components/cr14stickysurfacecs.h"
+#include "game/r14/r14components/cr14syncgrabcs.h"
+#include "game/r14/r14components/cr14thrustcs.h"
+#include "game/r14/r14components/cr14toolabilitycs.h"
+#include "game/r14/r14components/cr14toolabilitymanagercs.h"
+#include "game/r14/r14components/cr14touchanimblenderscs.h"
+#include "game/r14/r14components/cr14touchinteractcs.h"
+#include "game/r14/r14components/cr14gripsurfacecs.h"
+#include "game/r14/r14components/cr14handanimatorcs.h"
+#include "game/r14/r14components/cr14translatetohandtouchtypecs.h"
+#include "game/r14/r14components/cr14nolinearvelocityuntiltouchedcs.h"
+#include "game/r14/r14components/cr14testmirrorcs.h"
+#include "game/r14/r14components/cr14approxphysicssimcs.h"
+#include "game/r14/r14components/cr14pointscanoverridecs.h"
+#include "game/r14/r14components/cr14handgestureoverridecs.h"
+#include "game/r14/r14components/cr14gesturetargetcs.h"
+#include "game/r14/r14components/cr14slidercs.h"
+#include "game/r14/r14components/cr14huskcs.h"
+#include "game/r14/r14components/cr14vrmenuwidgetcs.h"
+#include "game/r14/r14components/cr14inputpointercs.h"
+#include "game/r14/r14components/cr14radiationreadoutcs.h"
+#include "game/r14/r14components/cr14parentedconstraintcs.h"
+#include "game/r14/r14components/cr14menucontrollermodelcs.h"
+#include "game/r14/r14components/cr14menuplayercs.h"
+#include "game/r14/r14components/cr14creditsuics.h"
+#include "game/r14/r14components/cr14smoothattachercs.h"
+#include "game/r14/r14components/cr14standardpoics.h"
+#include "game/r14/r14components/cr14furymodulecs.h"
+#include "game/r14/r14components/cr14ragdollcs.h"
+#include "game/r14/r14components/cr14tagcs.h"
+namespace NRadEngine {
+namespace NRadGame {
+void R14RegisterComponentSystemInitMethods(CncaGameSpace &gs) {
+    gs.RegisterInit<CAnimationCS>(&CAnimationCS::Initialize, 0);
+    gs.RegisterInit<CBillboardCS>(&CBillboardCS::Initialize, 0);
+    gs.RegisterInit<CCharacterAnimationCS>(&CCharacterAnimationCS::Initialize, 0);
+    gs.RegisterInit<CCheckpointCS>(&CCheckpointCS::Initialize, 0);
+    gs.RegisterInit<CComponentLODCS>(&CComponentLODCS::Initialize, 0);
+    gs.RegisterInit<CDialogue2CS>(&CDialogue2CS::Initialize, 0);
+    gs.RegisterInit<CDialogueSceneCS>(&CDialogueSceneCS::Initialize, 0);
+    gs.RegisterInit<CDialogueUICS>(&CDialogueUICS::Initialize, 0);
+    gs.RegisterInit<CEventCS>(&CEventCS::Initialize, 0);
+    gs.RegisterInit<CIKCS>(&CIKCS::Initialize, 0);
+    gs.RegisterInit<CInputCS>(&CInputCS::Initialize, 0);
+    gs.RegisterInit<CInstanceModelCS>(&CInstanceModelCS::Initialize, 0);
+    gs.RegisterInit<CLevelLoadEventCS>(&CLevelLoadEventCS::Initialize, 0);
+    gs.RegisterInit<CLightCS>(&CLightCS::Initialize, 0);
+    gs.RegisterInit<CModelCS>(&CModelCS::Initialize, 0);
+    gs.RegisterInit<CParticleCS>(&CParticleCS::Initialize, 0);
+    gs.RegisterInit<CParticleForceCS>(&CParticleForceCS::Initialize, 0);
+    gs.RegisterInit<CPhysicsCS>(&CPhysicsCS::Initialize, 0);
+    gs.RegisterInit<CPluginCS>(&CPluginCS::Initialize, 0);
+    gs.RegisterInit<CScriptCS>(&CScriptCS::Initialize, 0);
+    gs.RegisterInit<CSimpleFullBodyCS>(&CSimpleFullBodyCS::Initialize, 0);
+    gs.RegisterInit<CSoundCS>(&CSoundCS::Initialize, 0);
+    gs.RegisterInit<CSyncCS>(&CSyncCS::Initialize, 0);
+    gs.RegisterInit<CTestModelCS>(&CTestModelCS::Initialize, 0);
+    gs.RegisterInit<CTransformCS>(&CTransformCS::Initialize, 0);
+    gs.RegisterInit<CForceFieldCS>(&CForceFieldCS::Initialize, 0);
+    gs.RegisterInit<CTransformAutoScaleCS>(&CTransformAutoScaleCS::Initialize, 0);
+    gs.RegisterInit<CComponentLODZoneCS>(&CComponentLODZoneCS::Initialize, 0);
+    gs.RegisterInit<CActorLODCS>(&CActorLODCS::Initialize, 0);
+    gs.RegisterInit<CCanvasUICS>(&CCanvasUICS::Initialize, 0);
+    gs.RegisterInit<CRxHealthCS>(&CRxHealthCS::Initialize, 0);
+    gs.RegisterInit<CRxRespawnTargetCS>(&CRxRespawnTargetCS::Initialize, 0);
+    gs.RegisterInit<CRxRespawnCS>(&CRxRespawnCS::Initialize, 0);
+    gs.RegisterInit<CR14AreaDialogueCS>(&CR14AreaDialogueCS::Initialize, 0);
+    gs.RegisterInit<CR14AtmosphereChangeCS>(&CR14AtmosphereChangeCS::Initialize, 0);
+    gs.RegisterInit<CR14BatteryPackCS>(&CR14BatteryPackCS::Initialize, 0);
+    gs.RegisterInit<CR14BioSporeCS>(&CR14BioSporeCS::Initialize, 0);
+    gs.RegisterInit<CR14BioSporeSpawnerCS>(&CR14BioSporeSpawnerCS::Initialize, 0);
+    gs.RegisterInit<CR14BodyCS>(&CR14BodyCS::Initialize, 0);
+    gs.RegisterInit<CR14BounceCS>(&CR14BounceCS::Initialize, 0);
+    gs.RegisterInit<CR14ButtonInteractCS>(&CR14ButtonInteractCS::Initialize, 0);
+    gs.RegisterInit<CR14CollisionCS>(&CR14CollisionCS::Initialize, 0);
+    gs.RegisterInit<CR14ContactTrackerCS>(&CR14ContactTrackerCS::Initialize, 0);
+    gs.RegisterInit<CR14CreepyBioCS>(&CR14CreepyBioCS::Initialize, 0);
+    gs.RegisterInit<CR14CutterToolCS>(&CR14CutterToolCS::Initialize, 0);
+    gs.RegisterInit<CR14DampenerCS>(&CR14DampenerCS::Initialize, 0);
+    gs.RegisterInit<CR14DartCS>(&CR14DartCS::Initialize, 0);
+    gs.RegisterInit<CR14DebugHelmetUICS>(&CR14DebugHelmetUICS::Initialize, 0);
+    gs.RegisterInit<CR14DialoguePOICS>(&CR14DialoguePOICS::Initialize, 0);
+    gs.RegisterInit<CR14FutureCuttableCS>(&CR14FutureCuttableCS::Initialize, 0);
+    gs.RegisterInit<CR14HeadlookCS>(&CR14HeadlookCS::Initialize, 0);
+    gs.RegisterInit<CR14HoloArcInteractCS>(&CR14HoloArcInteractCS::Initialize, 0);
+    gs.RegisterInit<CR14HoloControlPanelInteractCS>(&CR14HoloControlPanelInteractCS::Initialize, 0);
+    gs.RegisterInit<CR14HoloHoldInteractCS>(&CR14HoloHoldInteractCS::Initialize, 0);
+    gs.RegisterInit<CR14HoloJunctionInteractCS>(&CR14HoloJunctionInteractCS::Initialize, 0);
+    gs.RegisterInit<CR14HoloRingsInteractCS>(&CR14HoloRingsInteractCS::Initialize, 0);
+    gs.RegisterInit<CR14ImpulseToHandTouchTypeCS>(&CR14ImpulseToHandTouchTypeCS::Initialize, 0);
+    gs.RegisterInit<CR14ImpulseToHand2WayTouchTypeCS>(&CR14ImpulseToHand2WayTouchTypeCS::Initialize, 0);
+    gs.RegisterInit<CR14ImpulseToHand2Way2HandTouchTypeCS>(&CR14ImpulseToHand2Way2HandTouchTypeCS::Initialize, 0);
+    gs.RegisterInit<CR14InAtmosphereCS>(&CR14InAtmosphereCS::Initialize, 0);
+    gs.RegisterInit<CR14InductionSliderInteractCS>(&CR14InductionSliderInteractCS::Initialize, 0);
+    gs.RegisterInit<CR14InductionTouchInteractCS>(&CR14InductionTouchInteractCS::Initialize, 0);
+    gs.RegisterInit<CR14InteractOutputCS>(&CR14InteractOutputCS::Initialize, 0);
+    gs.RegisterInit<CR14JunctionTouchInteractCS>(&CR14JunctionTouchInteractCS::Initialize, 0);
+    gs.RegisterInit<CR14KillConditionCS>(&CR14KillConditionCS::Initialize, 0);
+    gs.RegisterInit<CR14KillVolCS>(&CR14KillVolCS::Initialize, 0);
+    gs.RegisterInit<CR14LevelTouchInteractCS>(&CR14LevelTouchInteractCS::Initialize, 0);
+    gs.RegisterInit<CR14LinearConstraintTouchInteractCS>(&CR14LinearConstraintTouchInteractCS::Initialize, 0);
+    gs.RegisterInit<CR14LinearPositionConstraintCS>(&CR14LinearPositionConstraintCS::Initialize, 0);
+    gs.RegisterInit<CR14FlagCS>(&CR14FlagCS::Initialize, 0);
+    gs.RegisterInit<CR14FlagBaseCS>(&CR14FlagBaseCS::Initialize, 0);
+    gs.RegisterInit<CR14ObjectiveTrackerCS>(&CR14ObjectiveTrackerCS::Initialize, 0);
+    gs.RegisterInit<CR14OrientationConstraintCS>(&CR14OrientationConstraintCS::Initialize, 0);
+    gs.RegisterInit<CR14OrientWithHandAroundAxisTouchTypeCS>(&CR14OrientWithHandAroundAxisTouchTypeCS::Initialize, 0);
+    gs.RegisterInit<CR14PlatformCS>(&CR14PlatformCS::Initialize, 0);
+    gs.RegisterInit<CR14PlayerNavCS>(&CR14PlayerNavCS::Initialize, 0);
+    gs.RegisterInit<CR14PointScanCS>(&CR14PointScanCS::Initialize, 0);
+    gs.RegisterInit<CR14PositionConstraintCS>(&CR14PositionConstraintCS::Initialize, 0);
+    gs.RegisterInit<CR14PowerCS>(&CR14PowerCS::Initialize, 0);
+    gs.RegisterInit<CR14PowerFieldSensorCS>(&CR14PowerFieldSensorCS::Initialize, 0);
+    gs.RegisterInit<CR14PropInputCS>(&CR14PropInputCS::Initialize, 0);
+    gs.RegisterInit<CR14RadiationCS>(&CR14RadiationCS::Initialize, 0);
+    gs.RegisterInit<CR14RadiationShieldsCS>(&CR14RadiationShieldsCS::Initialize, 0);
+    gs.RegisterInit<CR14RigidAttachConstraintCS>(&CR14RigidAttachConstraintCS::Initialize, 0);
+    gs.RegisterInit<CR14RocketManCS>(&CR14RocketManCS::Initialize, 0);
+    gs.RegisterInit<CR14RotationConstraintCS>(&CR14RotationConstraintCS::Initialize, 0);
+    gs.RegisterInit<CR14RumbleCS>(&CR14RumbleCS::Initialize, 0);
+    gs.RegisterInit<CR14SandyCS>(&CR14SandyCS::Initialize, 0);
+    gs.RegisterInit<CR14AcknowledgementCS>(&CR14AcknowledgementCS::Initialize, 0);
+    gs.RegisterInit<CR14ScanningToolCS>(&CR14ScanningToolCS::Initialize, 0);
+    gs.RegisterInit<CR14SnapshotToolCS>(&CR14SnapshotToolCS::Initialize, 0);
+    gs.RegisterInit<CR14SocketCS>(&CR14SocketCS::Initialize, 0);
+    gs.RegisterInit<CR14SocketPlugCS>(&CR14SocketPlugCS::Initialize, 0);
+    gs.RegisterInit<CR14SpaceballCS>(&CR14SpaceballCS::Initialize, 0);
+    gs.RegisterInit<CR14SpawnPointCS>(&CR14SpawnPointCS::Initialize, 0);
+    gs.RegisterInit<CR14StaticArtTouchInteractCS>(&CR14StaticArtTouchInteractCS::Initialize, 0);
+    gs.RegisterInit<CR14StickyCS>(&CR14StickyCS::Initialize, 0);
+    gs.RegisterInit<CR14StickySurfaceCS>(&CR14StickySurfaceCS::Initialize, 0);
+    gs.RegisterInit<CR14SyncGrabCS>(&CR14SyncGrabCS::Initialize, 0);
+    gs.RegisterInit<CR14ThrustCS>(&CR14ThrustCS::Initialize, 0);
+    gs.RegisterInit<CR14ToolAbilityCS>(&CR14ToolAbilityCS::Initialize, 0);
+    gs.RegisterInit<CR14ToolAbilityManagerCS>(&CR14ToolAbilityManagerCS::Initialize, 0);
+    gs.RegisterInit<CR14TouchAnimBlendersCS>(&CR14TouchAnimBlendersCS::Initialize, 0);
+    gs.RegisterInit<CR14TouchInteractCS>(&CR14TouchInteractCS::Initialize, 0);
+    gs.RegisterInit<CR14GripSurfaceCS>(&CR14GripSurfaceCS::Initialize, 0);
+    gs.RegisterInit<CR14HandAnimatorCS>(&CR14HandAnimatorCS::Initialize, 0);
+    gs.RegisterInit<CR14TranslateToHandTouchTypeCS>(&CR14TranslateToHandTouchTypeCS::Initialize, 0);
+    gs.RegisterInit<CR14NoLinearVelocityUntilTouchedCS>(&CR14NoLinearVelocityUntilTouchedCS::Initialize, 0);
+    gs.RegisterInit<CR14TestMirrorCS>(&CR14TestMirrorCS::Initialize, 0);
+    gs.RegisterInit<CR14ApproxPhysicsSimCS>(&CR14ApproxPhysicsSimCS::Initialize, 0);
+    gs.RegisterInit<CR14PointScanOverrideCS>(&CR14PointScanOverrideCS::Initialize, 0);
+    gs.RegisterInit<CR14HandGestureOverrideCS>(&CR14HandGestureOverrideCS::Initialize, 0);
+    gs.RegisterInit<CR14GestureTargetCS>(&CR14GestureTargetCS::Initialize, 0);
+    gs.RegisterInit<CR14SliderCS>(&CR14SliderCS::Initialize, 0);
+    gs.RegisterInit<CR14HuskCS>(&CR14HuskCS::Initialize, 0);
+    gs.RegisterInit<CR14VRMenuWidgetCS>(&CR14VRMenuWidgetCS::Initialize, 0);
+    gs.RegisterInit<CR14InputPointerCS>(&CR14InputPointerCS::Initialize, 0);
+    gs.RegisterInit<CR14RadiationReadoutCS>(&CR14RadiationReadoutCS::Initialize, 0);
+    gs.RegisterInit<CR14ParentedConstraintCS>(&CR14ParentedConstraintCS::Initialize, 0);
+    gs.RegisterInit<CR14MenuControllerModelCS>(&CR14MenuControllerModelCS::Initialize, 0);
+    gs.RegisterInit<CR14MenuPlayerCS>(&CR14MenuPlayerCS::Initialize, 0);
+    gs.RegisterInit<CR14CreditsUICS>(&CR14CreditsUICS::Initialize, 0);
+    gs.RegisterInit<CR14SmoothAttacherCS>(&CR14SmoothAttacherCS::Initialize, 0);
+    gs.RegisterInit<CR14StandardPOICS>(&CR14StandardPOICS::Initialize, 0);
+    gs.RegisterInit<CR14FuryModuleCS>(&CR14FuryModuleCS::Initialize, 0);
+    gs.RegisterInit<CR14RagdollCS>(&CR14RagdollCS::Initialize, 0);
+    gs.RegisterInit<CR14TagCS>(&CR14TagCS::Initialize, 0);
+    gs.SetInitPriority<CLightCS>(&CLightCS::Initialize, 10);
+    gs.SetInitPriority<CModelCS>(&CModelCS::Initialize, 10);
+    gs.SetInitPriority<CTestModelCS>(&CTestModelCS::Initialize, 10);
+    gs.SetInitPriority<CInstanceModelCS>(&CInstanceModelCS::Initialize, 10);
+    gs.SetInitPriority<CParticleCS>(&CParticleCS::Initialize, 10);
+    gs.SetInitPriority<CParticleForceCS>(&CParticleForceCS::Initialize, 10);
+    gs.SetInitPriority<CSoundCS>(&CSoundCS::Initialize, 10);
+    gs.SetInitPriority<CBillboardCS>(&CBillboardCS::Initialize, 10);
+    gs.SetInitPriority<CTransformAutoScaleCS>(&CTransformAutoScaleCS::Initialize, 10);
+    gs.SetInitPriority<CRxRespawnTargetCS>(&CRxRespawnTargetCS::Initialize, 10);
+    gs.SetInitPriority<CRxRespawnCS>(&CRxRespawnCS::Initialize, 10);
+    gs.SetInitPriority<CSimpleFullBodyCS>(&CSimpleFullBodyCS::Initialize, 10);
+    gs.SetInitPriority<CR14PowerFieldSensorCS>(&CR14PowerFieldSensorCS::Initialize, 10);
+    gs.SetInitPriority<CDialogue2CS>(&CDialogue2CS::Initialize, 15);
+    gs.SetInitPriority<CDialogueSceneCS>(&CDialogueSceneCS::Initialize, 15);
+    gs.SetInitPriority<CRxHealthCS>(&CRxHealthCS::Initialize, 15);
+    gs.RegisterInit<CTransformCS>(&CTransformCS::InitializeModelAttach, 19);
+    gs.SetInitPriority<CPhysicsCS>(&CPhysicsCS::Initialize, 20);
+    gs.SetInitPriority<CR14PowerCS>(&CR14PowerCS::Initialize, 20);
+    gs.SetInitPriority<CCanvasUICS>(&CCanvasUICS::Initialize, 20);
+    gs.SetInitPriority<CEventCS>(&CEventCS::Initialize, 20);
+    gs.SetInitPriority<CCheckpointCS>(&CCheckpointCS::Initialize, 20);
+    gs.SetInitPriority<CLevelLoadEventCS>(&CLevelLoadEventCS::Initialize, 20);
+    gs.SetInitPriority<CR14KillVolCS>(&CR14KillVolCS::Initialize, 20);
+    gs.SetInitPriority<CAnimationCS>(&CAnimationCS::Initialize, 21);
+    gs.SetInitPriority<CForceFieldCS>(&CForceFieldCS::Initialize, 21);
+    gs.SetInitPriority<CR14BounceCS>(&CR14BounceCS::Initialize, 21);
+    gs.SetInitPriority<CR14CollisionCS>(&CR14CollisionCS::Initialize, 21);
+    gs.SetInitPriority<CR14InAtmosphereCS>(&CR14InAtmosphereCS::Initialize, 21);
+    gs.SetInitPriority<CR14NoLinearVelocityUntilTouchedCS>(&CR14NoLinearVelocityUntilTouchedCS::Initialize, 21);
+    gs.SetInitPriority<CR14ApproxPhysicsSimCS>(&CR14ApproxPhysicsSimCS::Initialize, 21);
+    gs.SetInitPriority<CCharacterAnimationCS>(&CCharacterAnimationCS::Initialize, 25);
+    gs.SetInitPriority<CR14TestMirrorCS>(&CR14TestMirrorCS::Initialize, 25);
+    gs.SetInitPriority<CSyncCS>(&CSyncCS::Initialize, 25);
+    gs.SetInitPriority<CR14SmoothAttacherCS>(&CR14SmoothAttacherCS::Initialize, 25);
+    gs.SetInitPriority<CIKCS>(&CIKCS::Initialize, 30);
+    gs.SetInitPriority<CPluginCS>(&CPluginCS::Initialize, 30);
+    gs.SetInitPriority<CR14InteractOutputCS>(&CR14InteractOutputCS::Initialize, 30);
+    gs.SetInitPriority<CR14TouchAnimBlendersCS>(&CR14TouchAnimBlendersCS::Initialize, 30);
+    gs.SetInitPriority<CR14TouchInteractCS>(&CR14TouchInteractCS::Initialize, 32);
+    gs.SetInitPriority<CR14StaticArtTouchInteractCS>(&CR14StaticArtTouchInteractCS::Initialize, 32);
+    gs.SetInitPriority<CR14LevelTouchInteractCS>(&CR14LevelTouchInteractCS::Initialize, 32);
+    gs.SetInitPriority<CR14ButtonInteractCS>(&CR14ButtonInteractCS::Initialize, 32);
+    gs.SetInitPriority<CR14OrientationConstraintCS>(&CR14OrientationConstraintCS::Initialize, 33);
+    gs.SetInitPriority<CR14PositionConstraintCS>(&CR14PositionConstraintCS::Initialize, 33);
+    gs.SetInitPriority<CR14RigidAttachConstraintCS>(&CR14RigidAttachConstraintCS::Initialize, 33);
+    gs.SetInitPriority<CR14LinearPositionConstraintCS>(&CR14LinearPositionConstraintCS::Initialize, 33);
+    gs.SetInitPriority<CR14ThrustCS>(&CR14ThrustCS::Initialize, 33);
+    gs.SetInitPriority<CR14ImpulseToHandTouchTypeCS>(&CR14ImpulseToHandTouchTypeCS::Initialize, 33);
+    gs.SetInitPriority<CR14ImpulseToHand2WayTouchTypeCS>(&CR14ImpulseToHand2WayTouchTypeCS::Initialize, 33);
+    gs.SetInitPriority<CR14ImpulseToHand2Way2HandTouchTypeCS>(&CR14ImpulseToHand2Way2HandTouchTypeCS::Initialize, 33);
+    gs.SetInitPriority<CR14TranslateToHandTouchTypeCS>(&CR14TranslateToHandTouchTypeCS::Initialize, 33);
+    gs.SetInitPriority<CR14OrientWithHandAroundAxisTouchTypeCS>(&CR14OrientWithHandAroundAxisTouchTypeCS::Initialize, 33);
+    gs.SetInitPriority<CR14DartCS>(&CR14DartCS::Initialize, 33);
+    gs.SetInitPriority<CR14SocketCS>(&CR14SocketCS::Initialize, 35);
+    gs.SetInitPriority<CR14BatteryPackCS>(&CR14BatteryPackCS::Initialize, 35);
+    gs.SetInitPriority<CR14RotationConstraintCS>(&CR14RotationConstraintCS::Initialize, 35);
+    gs.SetInitPriority<CR14LinearConstraintTouchInteractCS>(&CR14LinearConstraintTouchInteractCS::Initialize, 35);
+    gs.SetInitPriority<CR14StickyCS>(&CR14StickyCS::Initialize, 35);
+    gs.SetInitPriority<CR14StickySurfaceCS>(&CR14StickySurfaceCS::Initialize, 35);
+    gs.RegisterInit<CCharacterAnimationCS>(&CCharacterAnimationCS::InitializeAnimLayers, 35);
+    gs.SetInitPriority<CR14HandAnimatorCS>(&CR14HandAnimatorCS::Initialize, 36);
+    gs.SetInitPriority<CR14BodyCS>(&CR14BodyCS::Initialize, 37);
+    gs.SetInitPriority<CR14ParentedConstraintCS>(&CR14ParentedConstraintCS::Initialize, 37);
+    gs.SetInitPriority<CR14HoloArcInteractCS>(&CR14HoloArcInteractCS::Initialize, 40);
+    gs.SetInitPriority<CR14HoloControlPanelInteractCS>(&CR14HoloControlPanelInteractCS::Initialize, 40);
+    gs.SetInitPriority<CR14HoloHoldInteractCS>(&CR14HoloHoldInteractCS::Initialize, 40);
+    gs.SetInitPriority<CR14HoloJunctionInteractCS>(&CR14HoloJunctionInteractCS::Initialize, 40);
+    gs.SetInitPriority<CR14HoloRingsInteractCS>(&CR14HoloRingsInteractCS::Initialize, 40);
+    gs.SetInitPriority<CR14JunctionTouchInteractCS>(&CR14JunctionTouchInteractCS::Initialize, 40);
+    gs.SetInitPriority<CR14InductionSliderInteractCS>(&CR14InductionSliderInteractCS::Initialize, 40);
+    gs.SetInitPriority<CR14InductionTouchInteractCS>(&CR14InductionTouchInteractCS::Initialize, 40);
+    gs.SetInitPriority<CR14FlagCS>(&CR14FlagCS::Initialize, 41);
+    gs.SetInitPriority<CR14FlagBaseCS>(&CR14FlagBaseCS::Initialize, 42);
+    gs.RegisterInit<CR14FlagCS>(&CR14FlagCS::InitializeNetFlagCIBaseData, 43);
+    gs.SetInitPriority<CR14PlayerNavCS>(&CR14PlayerNavCS::Initialize, 40);
+    gs.SetInitPriority<CR14MenuPlayerCS>(&CR14MenuPlayerCS::Initialize, 40);
+    gs.SetInitPriority<CR14DebugHelmetUICS>(&CR14DebugHelmetUICS::Initialize, 40);
+    gs.SetInitPriority<CR14SocketPlugCS>(&CR14SocketPlugCS::Initialize, 45);
+    gs.SetInitPriority<CR14StandardPOICS>(&CR14StandardPOICS::Initialize, 46);
+    gs.SetInitPriority<CR14SliderCS>(&CR14SliderCS::Initialize, 50);
+    gs.SetInitPriority<CR14InputPointerCS>(&CR14InputPointerCS::Initialize, 50);
+    gs.SetInitPriority<CR14CreepyBioCS>(&CR14CreepyBioCS::Initialize, 50);
+    gs.SetInitPriority<CR14PlatformCS>(&CR14PlatformCS::Initialize, 50);
+    gs.SetInitPriority<CR14SpawnPointCS>(&CR14SpawnPointCS::Initialize, 50);
+    gs.SetInitPriority<CR14ToolAbilityManagerCS>(&CR14ToolAbilityManagerCS::Initialize, 50);
+    gs.SetInitPriority<CR14RadiationShieldsCS>(&CR14RadiationShieldsCS::Initialize, 50);
+    gs.SetInitPriority<CR14HeadlookCS>(&CR14HeadlookCS::Initialize, 50);
+    gs.SetInitPriority<CR14SyncGrabCS>(&CR14SyncGrabCS::Initialize, 50);
+    gs.SetInitPriority<CR14GestureTargetCS>(&CR14GestureTargetCS::Initialize, 50);
+    gs.SetInitPriority<CR14HandGestureOverrideCS>(&CR14HandGestureOverrideCS::Initialize, 50);
+    gs.SetInitPriority<CR14HuskCS>(&CR14HuskCS::Initialize, 50);
+    gs.SetInitPriority<CR14DampenerCS>(&CR14DampenerCS::Initialize, 50);
+    gs.SetInitPriority<CR14RocketManCS>(&CR14RocketManCS::Initialize, 50);
+    gs.SetInitPriority<CR14FuryModuleCS>(&CR14FuryModuleCS::Initialize, 50);
+    gs.SetInitPriority<CR14RagdollCS>(&CR14RagdollCS::Initialize, 50);
+    gs.SetInitPriority<CR14PropInputCS>(&CR14PropInputCS::Initialize, 60);
+    gs.SetInitPriority<CR14RadiationCS>(&CR14RadiationCS::Initialize, 60);
+    gs.SetInitPriority<CR14BioSporeCS>(&CR14BioSporeCS::Initialize, 60);
+    gs.SetInitPriority<CR14KillConditionCS>(&CR14KillConditionCS::Initialize, 60);
+    gs.SetInitPriority<CR14SpaceballCS>(&CR14SpaceballCS::Initialize, 70);
+    gs.SetInitPriority<CR14BioSporeSpawnerCS>(&CR14BioSporeSpawnerCS::Initialize, 70);
+    gs.SetInitPriority<CR14ToolAbilityCS>(&CR14ToolAbilityCS::Initialize, 70);
+    gs.SetInitPriority<CR14CutterToolCS>(&CR14CutterToolCS::Initialize, 80);
+    gs.SetInitPriority<CR14ScanningToolCS>(&CR14ScanningToolCS::Initialize, 80);
+    gs.SetInitPriority<CR14SnapshotToolCS>(&CR14SnapshotToolCS::Initialize, 80);
+    gs.SetInitPriority<CR14FutureCuttableCS>(&CR14FutureCuttableCS::Initialize, 90);
+    gs.SetInitPriority<CR14AcknowledgementCS>(&CR14AcknowledgementCS::Initialize, 99);
+    gs.SetInitPriority<CR14SandyCS>(&CR14SandyCS::Initialize, 100);
+    gs.RegisterInit<CR14SocketPlugCS>(&CR14SocketPlugCS::InitializeLinks, 100);
+    gs.SetInitPriority<CR14CreditsUICS>(&CR14CreditsUICS::Initialize, 100);
+    gs.SetInitPriority<CScriptCS>(&CScriptCS::Initialize, 990);
+    gs.RegisterInit<CR14StandardPOICS>(&CR14StandardPOICS::InitializePostScript, 995);
+    gs.SetInitPriority<CComponentLODCS>(&CComponentLODCS::Initialize, 1000);
+    gs.RegisterInit<CPhysicsCS>(&CPhysicsCS::InitializeBodyTransform, 1010);
+}
+}
+}

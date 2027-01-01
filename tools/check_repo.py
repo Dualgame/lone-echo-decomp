@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Checks that need no compiler: only text files in the repository, and a configuration that fits the sources."""
+from __future__ import annotations
+
+import csv
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+TEXT = {'.cpp', '.h', '.py', '.md', '.json', '.tsv', '.yml', '.sha256'}
+NAMES = {'LICENSE', '.gitignore', '.gitattributes'}
+PRIVATE = re.compile(r'[A-Za-z]:[\\/]+Users[\\/]+\w|/home/\w+/|/Users/\w+/|/mnt/[a-z]/|\b192\.168\.\d+\.\d+\b|BEGIN [A-Z ]*PRIVATE KEY|\bgh[pousr]_\w{20,}')
+
+
+def problems() -> list[str]:
+    out = []
+    files = subprocess.run(['git', 'ls-files', '-z'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split('\0')[:-1]
+    for name in files:
+        data = (ROOT / name).read_bytes()
+        if Path(name).suffix not in TEXT and Path(name).name not in NAMES:
+            out.append(f'{name}: this kind of file does not belong here')
+        if b'\0' in data:
+            out.append(f'{name}: binary data')
+        if b'\r' in data:
+            out.append(f'{name}: line ends have to be LF')
+        for m in PRIVATE.finditer(data.decode('utf-8', 'replace')):
+            out.append(f'{name}: private text: {m[0]}')
+    known = set(files)
+    third = json.loads((ROOT / 'config/third_party.json').read_text())
+    written = {f['out'] for f in third['files']}
+    out += [f'{x}: third-party file in the repository' for x in sorted(written & known)]
+    patches = {f['patch'] for f in third['files'] if 'patch' in f}
+    out += [f'{x}: patch without an entry, or entry without a patch' for x in sorted(patches ^ {f for f in known if f.startswith('patches/')})]
+    compile_ = json.loads((ROOT / 'config/compile.json').read_text())
+    units = set(compile_['units'])
+    out += [f'{x}: in compile.json, but not there' for x in sorted(units - known - written)]
+    included = {m.rsplit('/', 1)[-1] for f in units & known for m in re.findall(r'#include "([^"]+\.cpp)"', (ROOT / f).read_text())}
+    out += [f'{x}: neither in compile.json nor included' for x in sorted(f for f in known if f.startswith('src/') and f.endswith('.cpp')) if x not in units and Path(x).name not in included]
+    order = json.loads((ROOT / 'config/link/order.json').read_text())
+    linked = {x for inside in order['segments'].values() for kind, x in inside if kind == 'own'} | {x for kind, x in order['line'] if kind == 'own'}
+    out += [f'{x}: compiled or linked, but not both' for x in sorted(units ^ linked)]
+    for name in ('folds.tsv', 'sections.tsv'):
+        with open(ROOT / 'config/link' / name, newline='') as f:
+            used = {r['object'] for r in csv.DictReader(f, delimiter='\t') if r.get('kind', 'own') == 'own'}
+        out += [f'{name}: unknown object {x}' for x in sorted(used - units)]
+    return out
+
+
+if __name__ == '__main__':
+    found = problems()
+    print('\n'.join(found[:50]) or 'all checks passed')
+    sys.exit(1 if found else 0)

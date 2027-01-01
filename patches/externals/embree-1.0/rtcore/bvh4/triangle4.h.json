@@ -1,0 +1,22 @@
+[
+[0,1203],[1209,31],[1246,25],"../ray.h\"",[1260,11],"../hit",[1279,232],[3379,19],[1731,9],"(const Ray& ray, Hit& hit) const",[3475,16],
+"3f O = sse3f(ray.org",[2505,9],"sse3f D = sse3f(ray.dir",[2505,9],"sse3f C = v0 - O",[3511,14],"R = cross(D,C",[2505,9],"ssef det = dot(Ng,D",[2505,9],
+"ssef T = dot(Ng,C",[2505,9],"ssef U = dot(R,e2",[2505,9],"ssef V = dot(R,e",[4167,8],"  sseb bfmask = det < ssef(zero",[2505,9],
+"if (none(bfmask)) return",[3511,11],"f absDet = abs(det",[2505,9],"ssei signDet = _mm_castps_si128(det) & ssei(0x80000000",[2505,9],
+"ssef _t = _mm_castsi128_ps(ssei(_mm_castps_si128(T)) ^ signDet",[2505,9],"ssef _u = _mm_castsi128_ps(ssei(_mm_castps_si128(U)) ^ signDet",[2505,9],
+"ssef _v = _mm_castsi128_ps(ssei(_mm_castps_si128(V)) ^ signDet",[2505,9],"ssef _w = absDet - _u - _v",[3511,11],
+"b mask = (det != ssef(zero)) & bfmask & (_t >= absDet*ssef(ray.near)) & (absDet*ssef(hit.t) >= _t) & (min(_u,_v,_w) >= ssef(zero",[3276,8],
+"  if (none(mask)) return",[3511,11],"f rcpAbsDet = rcp(absDet",[2505,9],"ssef t = _t * rcpAbsDet",[3511,11],"f u = _u * rcpAbsDet",[3511,11],
+"f v = _v * rcpAbsDet",[3511,11],"f __t = select(mask,t,ssef(inf",[3276,8],[2069,9],"tri = __bsf(",[3088,9],"__t ==",[3228,8],"min(__t)));",[4123,8],
+"hit.t = t[tri",[3848,9],"hit.u = u[tri",[3848,9],"hit.v = v[tri",[3848,9],"hit.id0 = id0[tri",[3848,9],"hit.id1 = id1[tri];",[4123,8],
+"hit.nx = Ng.x.v[tri",[3848,9],"hit.ny = Ng.y.v[tri",[3848,9],"hit.nz = Ng.z.v[tri];",[4123,8],"hit.v0x = v0.x.v[tri",[3848,9],"hit.v0y = v0.y.v[tri",
+[3848,9],"hit.v0z = v0.z.v[tri];",[4123,8],"hit.e1x = e1.x.v[tri",[3848,9],"hit.e1y = e1.y.v[tri",[3848,9],"hit.e1z = e1.z.v[tri];",[4123,8],
+"hit.e2x = e2.x.v[tri",[3848,9],"hit.e2y = e2.y.v[tri",[3848,9],"hit.e2z = e2.z.v[tri]",[3278,13],[3379,14],"bool occluded(const Ray& ray) const",
+[3475,16],"3f O = sse3f(ray.org",[2505,9],"sse3f D = sse3f(ray.dir",[2505,9],"sse3f C = v0 - O",[3511,14],"R = cross(D,C",[2505,9],
+"ssef det = dot(Ng,D",[2505,9],"ssef T = dot(Ng,C",[2505,9],"ssef U = dot(R,e2",[2505,9],"ssef V = dot(R,e",[4167,8],"  sseb bfmask = det < ssef(zero",
+[2505,9],"ssef absDet = abs(det",[2505,9],"ssei signDet = _mm_castps_si128(det) & ssei(0x80000000",[2505,9],
+"ssef _t = _mm_castsi128_ps(ssei(_mm_castps_si128(T)) ^ signDet",[2505,9],"ssef _u = _mm_castsi128_ps(ssei(_mm_castps_si128(U)) ^ signDet",[2505,9],
+"ssef _v = _mm_castsi128_ps(ssei(_mm_castps_si128(V)) ^ signDet",[2505,9],"ssef _w = absDet - _u - _v",[3511,11],
+"b mask = (det != ssef(zero)) & bfmask & (_t >= absDet*ssef(ray.near)) & (absDet*ssef(ray.far) >= _t) & (min(_u,_v,_w) >= ssef(zero",[3276,8],[3220,9],
+"any(mask",[4168,339]
+]

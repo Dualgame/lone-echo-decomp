@@ -1,0 +1,19 @@
+# output
+/build/
+__pycache__/
+
+# what you supply yourself: compiler, SDKs, libraries
+/sdk/
+
+# open-source dependencies, written by `tools/build.py fetch`
+/third_party/
+/src/externals/
+/src/engine/libs/physics/tetgen/
+
+# never in this repository
+*.exe
+*.dll
+*.pdb
+*.lib
+*.obj
+*.zip
